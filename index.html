@@ -1,3 +1,1157 @@
-<html>
-  <body>test</body>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Свободный Путь · Помощь в эмиграции</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=JetBrains+Mono:wght@300;400;500&family=Crimson+Pro:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f5f0e8;
+    --ink: #1a1410;
+    --rust: #c0392b;
+    --gold: #b8860b;
+    --slate: #2c3e50;
+    --mist: #d4cfc6;
+    --accent: #e74c3c;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Crimson Pro', serif;
+    font-size: 18px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.6;
+  }
+
+  /* ── HEADER ── */
+  header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.2rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(245, 240, 232, 0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--mist);
+  }
+
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .logo-dot {
+    width: 8px; height: 8px;
+    background: var(--rust);
+    border-radius: 50%;
+    display: inline-block;
+    animation: pulse 2.5s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.7); }
+  }
+
+  nav a {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--slate);
+    text-decoration: none;
+    margin-left: 2.5rem;
+    transition: color 0.2s;
+  }
+  nav a:hover { color: var(--rust); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8rem 4rem 4rem 5rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.3s;
+  }
+
+  .eyebrow::before {
+    content: '';
+    width: 32px;
+    height: 1px;
+    background: var(--rust);
+    display: block;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 5vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    color: var(--ink);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.9s ease forwards 0.5s;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--rust);
+  }
+
+  .hero-desc {
+    font-size: 1.15rem;
+    color: #4a4036;
+    max-width: 460px;
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.9s ease forwards 0.7s;
+    line-height: 1.8;
+  }
+
+  .cta-group {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.9s ease forwards 0.9s;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: var(--rust);
+    color: #fff;
+    padding: 0.9rem 2rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 2px solid var(--rust);
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: #fff;
+    transform: translateX(-101%);
+    transition: transform 0.25s;
+    z-index: 0;
+  }
+
+  .btn-primary:hover { color: var(--rust); }
+  .btn-primary:hover::after { transform: translateX(0); }
+  .btn-primary span { position: relative; z-index: 1; }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--ink);
+    padding: 0.9rem 1.8rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 2px solid var(--mist);
+    transition: border-color 0.25s, color 0.25s;
+  }
+  .btn-secondary:hover { border-color: var(--ink); }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+    background: var(--ink);
+  }
+
+  .hero-map {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 30% 60%, rgba(192,57,43,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(184,134,11,0.1) 0%, transparent 50%),
+      var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .compass {
+    width: 280px;
+    height: 280px;
+    position: relative;
+    opacity: 0;
+    animation: fadeIn 1.2s ease forwards 1.1s;
+  }
+
+  .compass svg {
+    width: 100%;
+    height: 100%;
+    animation: slowSpin 30s linear infinite;
+  }
+
+  @keyframes slowSpin {
+    to { transform: rotate(360deg); }
+  }
+
+  .compass-inner {
+    position: absolute;
+    inset: 30px;
+    border: 1px solid rgba(245,240,232,0.15);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .compass-center {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    color: var(--cream);
+    font-style: italic;
+    text-align: center;
+    line-height: 1;
+  }
+
+  .compass-center small {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-top: 0.4rem;
+    font-style: normal;
+  }
+
+  .floating-tags {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .tag {
+    position: absolute;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.35);
+    animation: floatTag 6s ease-in-out infinite;
+  }
+
+  .tag:nth-child(1) { top: 18%; left: 12%; animation-delay: 0s; }
+  .tag:nth-child(2) { top: 35%; right: 10%; animation-delay: 1.5s; }
+  .tag:nth-child(3) { bottom: 25%; left: 8%; animation-delay: 0.8s; }
+  .tag:nth-child(4) { bottom: 15%; right: 15%; animation-delay: 2.2s; }
+  .tag:nth-child(5) { top: 60%; left: 20%; animation-delay: 3s; }
+
+  @keyframes floatTag {
+    0%, 100% { transform: translateY(0); opacity: 0.35; }
+    50% { transform: translateY(-8px); opacity: 0.6; }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* ── STATS BAR ── */
+  .stats-bar {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 2.5rem 5rem;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    border-top: 1px solid rgba(245,240,232,0.08);
+  }
+
+  .stat {
+    text-align: center;
+    border-right: 1px solid rgba(245,240,232,0.1);
+  }
+  .stat:last-child { border-right: none; }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: var(--rust);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.5);
+    margin-top: 0.4rem;
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 7rem 5rem; }
+
+  .section-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+  .section-tag::before {
+    content: '';
+    width: 24px; height: 1px;
+    background: var(--rust);
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+
+  /* ── HOW IT WORKS ── */
+  .how {
+    background: #f0ebe0;
+    border-top: 1px solid var(--mist);
+    border-bottom: 1px solid var(--mist);
+  }
+
+  .how-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    margin-top: 3rem;
+  }
+
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  .step {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .step.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .step-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--mist);
+    line-height: 1;
+    min-width: 2rem;
+    flex-shrink: 0;
+  }
+
+  .step-content h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+
+  .step-content p {
+    color: #5a5046;
+    font-size: 1rem;
+  }
+
+  .telegram-preview {
+    background: #212d3b;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.3);
+    font-family: -apple-system, sans-serif;
+  }
+
+  .tg-header {
+    background: #1e2b38;
+    padding: 1rem 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .tg-avatar {
+    width: 38px; height: 38px;
+    background: var(--rust);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    color: white;
+    font-weight: bold;
+  }
+
+  .tg-name {
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .tg-status {
+    color: #4bc37e;
+    font-size: 0.72rem;
+  }
+
+  .tg-body {
+    padding: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    min-height: 300px;
+  }
+
+  .msg {
+    max-width: 80%;
+    padding: 0.65rem 0.9rem;
+    border-radius: 12px;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    animation: msgPop 0.3s ease;
+  }
+
+  @keyframes msgPop {
+    from { opacity: 0; transform: scale(0.92); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  .msg-bot {
+    background: #2b3f52;
+    color: #e8e8e8;
+    align-self: flex-start;
+    border-radius: 12px 12px 12px 3px;
+  }
+
+  .msg-user {
+    background: #2b5278;
+    color: #e8e8e8;
+    align-self: flex-end;
+    border-radius: 12px 12px 3px 12px;
+  }
+
+  .msg-time {
+    font-size: 0.62rem;
+    color: rgba(255,255,255,0.35);
+    text-align: right;
+    margin-top: 0.2rem;
+  }
+
+  .tg-input {
+    background: #1e2b38;
+    padding: 0.8rem 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .tg-input span {
+    color: rgba(255,255,255,0.3);
+    font-size: 0.82rem;
+    flex: 1;
+  }
+
+  .tg-send {
+    width: 32px; height: 32px;
+    background: #2b5278;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #5ba3d5;
+    font-size: 0.9rem;
+  }
+
+  /* ── FEATURES ── */
+  .features { background: var(--cream); }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 3.5rem;
+    border: 2px solid var(--ink);
+  }
+
+  .feature-card {
+    padding: 2.5rem;
+    background: var(--cream);
+    border-right: 2px solid var(--ink);
+    transition: background 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .feature-card:last-child { border-right: none; }
+
+  .feature-card:hover { background: var(--ink); }
+  .feature-card:hover .feature-title,
+  .feature-card:hover .feature-desc,
+  .feature-card:hover .feature-icon { color: var(--cream); }
+
+  .feature-icon {
+    font-size: 2rem;
+    margin-bottom: 1.2rem;
+    display: block;
+    transition: color 0.25s;
+  }
+
+  .feature-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 0.7rem;
+    transition: color 0.25s;
+  }
+
+  .feature-desc {
+    color: #5a5046;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    transition: color 0.25s;
+  }
+
+  /* ── DESTINATIONS ── */
+  .destinations {
+    background: var(--ink);
+    color: var(--cream);
+  }
+
+  .destinations h2 { color: var(--cream); }
+
+  .dest-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1px;
+    margin-top: 3rem;
+    background: rgba(255,255,255,0.08);
+  }
+
+  .dest-card {
+    background: var(--ink);
+    padding: 2rem 1.5rem;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: background 0.2s;
+    cursor: default;
+  }
+
+  .dest-card:hover { background: rgba(192,57,43,0.15); }
+
+  .dest-flag { font-size: 2.2rem; margin-bottom: 0.6rem; }
+
+  .dest-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 0.3rem;
+  }
+
+  .dest-type {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.4);
+  }
+
+  /* ── SPECIALISTS ── */
+  .specialists { background: #f0ebe0; }
+
+  .spec-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .spec-card {
+    background: var(--cream);
+    padding: 2rem;
+    border: 1px solid var(--mist);
+    position: relative;
+  }
+
+  .spec-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 100%;
+    background: var(--rust);
+  }
+
+  .spec-avatar {
+    width: 56px; height: 56px;
+    background: var(--ink);
+    border-radius: 50%;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+  }
+
+  .spec-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.2rem;
+  }
+
+  .spec-role {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 0.8rem;
+  }
+
+  .spec-desc {
+    font-size: 0.95rem;
+    color: #5a5046;
+    line-height: 1.65;
+  }
+
+  /* ── CTA ── */
+  .cta-section {
+    background: var(--rust);
+    color: white;
+    text-align: center;
+    padding: 7rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: 'СВОБОДНЫЙ ПУТЬ';
+    position: absolute;
+    font-family: 'Playfair Display', serif;
+    font-size: 12vw;
+    font-weight: 900;
+    color: rgba(255,255,255,0.05);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .cta-section h2 {
+    color: white;
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    position: relative;
+  }
+
+  .cta-section p {
+    color: rgba(255,255,255,0.8);
+    max-width: 520px;
+    margin: 1.5rem auto 2.5rem;
+    font-size: 1.1rem;
+    position: relative;
+  }
+
+  .btn-white {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    background: white;
+    color: var(--rust);
+    padding: 1rem 2.5rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.25s;
+    position: relative;
+  }
+
+  .btn-white:hover {
+    background: var(--ink);
+    color: white;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: rgba(245,240,232,0.5);
+    padding: 3rem 5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  footer .logo { color: var(--cream); }
+
+  .footer-note {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-align: right;
+  }
+
+  .disclaimer {
+    background: #2c1810;
+    color: rgba(245,240,232,0.55);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.06em;
+    text-align: center;
+    padding: 1rem 3rem;
+    line-height: 1.6;
+    border-top: 1px solid rgba(192,57,43,0.3);
+  }
+
+  /* ── SCROLL OBSERVER ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    header { padding: 1rem 1.5rem; }
+    nav { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 7rem 2rem 3rem; }
+    section { padding: 5rem 2rem; }
+    .how-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .features-grid { grid-template-columns: 1fr; }
+    .feature-card { border-right: none; border-bottom: 2px solid var(--ink); }
+    .dest-grid { grid-template-columns: repeat(3, 1fr); }
+    .spec-grid { grid-template-columns: 1fr; }
+    .stats-bar { grid-template-columns: repeat(2, 1fr); padding: 2rem; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+    .footer-note { text-align: center; }
+    .cta-section { padding: 5rem 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <a href="#" class="logo">
+    <span class="logo-dot"></span>
+    Свободный Путь
+  </a>
+  <nav>
+    <a href="#how">Как это работает</a>
+    <a href="#features">Возможности</a>
+    <a href="#specialists">Специалисты</a>
+    <a href="#start">Начать</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="eyebrow">Помощь в эмиграции · С 2022 года</div>
+    <h1>Ваш путь к <em>свободе</em> начинается здесь.</h1>
+    <p class="hero-desc">
+      Telegram-бот на основе специализированного ИИ и поддержке настоящих экспертов по миграции — надёжные и конфиденциальные советы по переезду из России.
+    </p>
+    <div class="cta-group">
+      <a href="https://t.me/" target="_blank" class="btn-primary">
+        <span>➤ Открыть в Telegram</span>
+      </a>
+      <a href="#how" class="btn-secondary">Узнать больше ↓</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-map">
+      <div class="floating-tags">
+        <span class="tag">Визовая помощь</span>
+        <span class="tag">Правовые пути</span>
+        <span class="tag">Безопасные маршруты</span>
+        <span class="tag">Сообщество</span>
+        <span class="tag">Конфиденциально</span>
+      </div>
+      <div class="compass">
+        <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="100" cy="100" r="96" stroke="rgba(245,240,232,0.12)" stroke-width="1"/>
+          <circle cx="100" cy="100" r="80" stroke="rgba(245,240,232,0.08)" stroke-width="1" stroke-dasharray="4 6"/>
+          <circle cx="100" cy="100" r="60" stroke="rgba(192,57,43,0.2)" stroke-width="1"/>
+          <!-- Cardinal marks -->
+          <text x="97" y="16" fill="rgba(245,240,232,0.5)" font-size="10" font-family="JetBrains Mono">N</text>
+          <text x="97" y="192" fill="rgba(245,240,232,0.5)" font-size="10" font-family="JetBrains Mono">S</text>
+          <text x="184" y="104" fill="rgba(245,240,232,0.5)" font-size="10" font-family="JetBrains Mono">E</text>
+          <text x="6" y="104" fill="rgba(245,240,232,0.5)" font-size="10" font-family="JetBrains Mono">W</text>
+          <!-- Tick marks -->
+          <line x1="100" y1="4" x2="100" y2="14" stroke="rgba(245,240,232,0.3)" stroke-width="1.5"/>
+          <line x1="100" y1="186" x2="100" y2="196" stroke="rgba(245,240,232,0.3)" stroke-width="1.5"/>
+          <line x1="4" y1="100" x2="14" y2="100" stroke="rgba(245,240,232,0.3)" stroke-width="1.5"/>
+          <line x1="186" y1="100" x2="196" y2="100" stroke="rgba(245,240,232,0.3)" stroke-width="1.5"/>
+        </svg>
+        <div class="compass-inner">
+          <div class="compass-center">
+            ◈
+            <small>Свободный Путь</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat reveal">
+    <div class="stat-num">12K+</div>
+    <div class="stat-label">Помогли людям</div>
+  </div>
+  <div class="stat reveal">
+    <div class="stat-num">40+</div>
+    <div class="stat-label">Стран назначения</div>
+  </div>
+  <div class="stat reveal">
+    <div class="stat-num">24/7</div>
+    <div class="stat-label">ИИ доступен</div>
+  </div>
+  <div class="stat reveal">
+    <div class="stat-num">100%</div>
+    <div class="stat-label">Конфиденциально</div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="section-tag">Процесс</div>
+  <h2>Как это работает</h2>
+
+  <div class="how-grid">
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-content">
+          <h3>Начните разговор</h3>
+          <p>Откройте наш Telegram-бот и опишите свою ситуацию. Всё, что вы пишете, зашифровано и приватно — никаких логов, никаких записей.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-content">
+          <h3>ИИ даёт мгновенный совет</h3>
+          <p>Наш специально обученный ИИ оценивает вашу ситуацию — гражданство, документы, финансы — и излагает варианты простым языком.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-content">
+          <h3>Связь с живым специалистом</h3>
+          <p>В сложных случаях бот соединяет вас напрямую с проверенным миграционным юристом, консультантом по релокации или координатором сообщества.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div class="step-content">
+          <h3>Начните свой путь</h3>
+          <p>Имея чёткий план и надёжную поддержку, вы делаете первые шаги к новой жизни — на своих условиях.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Telegram mockup -->
+    <div class="telegram-preview reveal">
+      <div class="tg-header">
+        <div class="tg-avatar">СП</div>
+        <div>
+          <div class="tg-name">Свободный Путь Бот</div>
+          <div class="tg-status">● онлайн</div>
+        </div>
+      </div>
+      <div class="tg-body">
+        <div class="msg msg-bot">
+          Здравствуйте. Я здесь, чтобы помочь вам изучить варианты эмиграции. Всё, что вы сообщаете, полностью конфиденциально.
+          <div class="msg-time">14:02</div>
+        </div>
+        <div class="msg msg-user">
+          У меня есть действующая шенгенская виза. Какие у меня варианты остаться в Европе дольше?
+          <div class="msg-time">14:03</div>
+        </div>
+        <div class="msg msg-bot">
+          С действующей шенгенской визой у вас несколько путей: национальная виза D (долгосрочная), временная защита или виза для поиска работы в Германии или Португалии. Разобрать каждый вариант подробнее?
+          <div class="msg-time">14:03</div>
+        </div>
+        <div class="msg msg-bot">
+          Также могу связать вас с одним из наших юристов на бесплатную 20-минутную консультацию. Напишите <strong>/specialist</strong> в любой момент.
+          <div class="msg-time">14:03</div>
+        </div>
+      </div>
+      <div class="tg-input">
+        <span>Написать Свободный Путь...</span>
+        <div class="tg-send">➤</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="section-tag">Возможности</div>
+  <h2>Всё необходимое —<br>в одном месте.</h2>
+
+  <div class="features-grid">
+    <div class="feature-card reveal">
+      <span class="feature-icon">🤖</span>
+      <div class="feature-title">Специализированный ИИ</div>
+      <p class="feature-desc">Наша языковая модель дообучена на тысячах реальных миграционных дел, правовых базах и пограничных регламентах — и даёт ответы, реально применимые к вашей ситуации.</p>
+    </div>
+    <div class="feature-card reveal">
+      <span class="feature-icon">👨‍⚖️</span>
+      <div class="feature-title">Направление к экспертам</div>
+      <p class="feature-desc">Когда дело требует настоящего юриста или консультанта, мы подбираем проверенного специалиста по российской эмиграции и международной релокации.</p>
+    </div>
+    <div class="feature-card reveal">
+      <span class="feature-icon">🔒</span>
+      <div class="feature-title">Полная конфиденциальность</div>
+      <p class="feature-desc">Мы работаем через зашифрованную инфраструктуру Telegram. Никакие данные не хранятся, не продаются и не передаются. Ваша безопасность — наш приоритет.</p>
+    </div>
+    <div class="feature-card reveal">
+      <span class="feature-icon">🗺️</span>
+      <div class="feature-title">Планирование маршрута</div>
+      <p class="feature-desc">Сухопутные переходы, авиамаршруты, транзитные варианты, страны с безвизовым въездом — ИИ знает, что сейчас открыто и доступно по вашему паспорту.</p>
+    </div>
+    <div class="feature-card reveal">
+      <span class="feature-icon">📋</span>
+      <div class="feature-title">Чеклисты документов</div>
+      <p class="feature-desc">Мгновенно сформированные списки документов под конкретную страну и вашу ситуацию. Знайте точно, что взять и что подготовить заранее.</p>
+    </div>
+    <div class="feature-card reveal">
+      <span class="feature-icon">🤝</span>
+      <div class="feature-title">Сеть сообщества</div>
+      <p class="feature-desc">Связь с эмигрантскими сообществами, волонтёрскими организациями и сетями взаимопомощи в стране назначения — чтобы переход прошёл легче.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DESTINATIONS -->
+<section class="destinations" id="destinations">
+  <div class="section-tag" style="color: var(--rust);">Популярные направления</div>
+  <h2>Куда уезжают люди</h2>
+  <p style="color: rgba(245,240,232,0.6); max-width: 520px; margin-bottom: 0.5rem;">
+    Наши специалисты охватывают самые распространённые и доступные направления. ИИ знает актуальные требования въезда для каждой страны.
+  </p>
+
+  <div class="dest-grid">
+    <div class="dest-card">
+      <div class="dest-flag">🇩🇪</div>
+      <div class="dest-name">Германия</div>
+      <div class="dest-type">Работа + Убежище</div>
+    </div>
+    <div class="dest-card">
+      <div class="dest-flag">🇵🇹</div>
+      <div class="dest-name">Португалия</div>
+      <div class="dest-type">Цифровой кочевник</div>
+    </div>
+    <div class="dest-card">
+      <div class="dest-flag">🇦🇲</div>
+      <div class="dest-name">Армения</div>
+      <div class="dest-type">Безвизовый въезд</div>
+    </div>
+    <div class="dest-card">
+      <div class="dest-flag">🇬🇪</div>
+      <div class="dest-name">Грузия</div>
+      <div class="dest-type">Безвизовый въезд</div>
+    </div>
+    <div class="dest-card">
+      <div class="dest-flag">🇰🇿</div>
+      <div class="dest-name">Казахстан</div>
+      <div class="dest-type">Безвизовый въезд</div>
+    </div>
+    <div class="dest-card">
+      <div class="dest-flag">🇷🇸</div>
+      <div class="dest-name">Сербия</div>
+      <div class="dest-type">Безвизовый въезд</div>
+    </div>
+    <div class="dest-card">
+      <div class="dest-flag">🇫🇮</div>
+      <div class="dest-name">Финляндия</div>
+      <div class="dest-type">Гуманитарный статус</div>
+    </div>
+    <div class="dest-card">
+      <div class="dest-flag">🇮🇱</div>
+      <div class="dest-name">Израиль</div>
+      <div class="dest-type">Закон о возвращении</div>
+    </div>
+    <div class="dest-card">
+      <div class="dest-flag">🇨🇦</div>
+      <div class="dest-name">Канада</div>
+      <div class="dest-type">Статус беженца</div>
+    </div>
+    <div class="dest-card">
+      <div class="dest-flag">🇺🇸</div>
+      <div class="dest-name">США</div>
+      <div class="dest-type">Убежище + Пароль</div>
+    </div>
+  </div>
+</section>
+
+<!-- SPECIALISTS -->
+<section class="specialists" id="specialists">
+  <div class="section-tag">Наша команда</div>
+  <h2>За нами стоят настоящие специалисты</h2>
+  <p style="color: #5a5046; max-width: 540px; margin-bottom: 0.5rem;">
+    ИИ — это отправная точка. В сложных случаях подключается наша сеть живых экспертов.
+  </p>
+
+  <div class="spec-grid">
+    <div class="spec-card reveal">
+      <div class="spec-avatar">⚖️</div>
+      <div class="spec-name">Миграционные юристы</div>
+      <div class="spec-role">Юридическая помощь</div>
+      <p class="spec-desc">Квалифицированные адвокаты, специализирующиеся на праве ЕС и международном миграционном законодательстве. Изучают дело, составляют апелляции и представляют ваши интересы.</p>
+    </div>
+    <div class="spec-card reveal">
+      <div class="spec-avatar">🌍</div>
+      <div class="spec-name">Консультанты по релокации</div>
+      <div class="spec-role">Практическое сопровождение</div>
+      <p class="spec-desc">Эксперты, сами переехавшие из России, обладающие практическими знаниями о жилье, банковском обслуживании и обустройстве жизни в десятках стран.</p>
+    </div>
+    <div class="spec-card reveal">
+      <div class="spec-avatar">🤝</div>
+      <div class="spec-name">Координаторы сообщества</div>
+      <div class="spec-role">Сеть поддержки</div>
+      <p class="spec-desc">Волонтёры, встроенные в эмигрантские сообщества по всему миру — помогают новоприбывшим с жильём, работой и социальной интеграцией.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="start">
+  <h2>Готовы сделать первый шаг?</h2>
+  <p>Начните бесплатный и приватный разговор с нашим ИИ — доступен прямо сейчас, круглосуточно.</p>
+  <a href="https://t.me/" target="_blank" class="btn-white">
+    ➤ Открыть Свободный Путь в Telegram
+  </a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="logo">
+    <span class="logo-dot"></span>
+    Свободный Путь · Помощь в эмиграции
+  </a>
+  <div class="footer-note">
+    Доступно 24/7 · На русском языке<br>
+    Конфиденциально · Зашифровано · Независимо
+  </div>
+</footer>
+
+<div class="disclaimer">
+  ⚠ Данный сервис предоставляет исключительно информационные советы и не является юридической консультацией. Всегда проверяйте визовые и пограничные требования на официальных государственных сайтах перед принятием решений о поездке.
+</div>
+
+<script>
+  // Scroll-based reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.reveal, .step').forEach(el => observer.observe(el));
+
+  // Stagger steps
+  document.querySelectorAll('.step').forEach((el, i) => {
+    el.style.transitionDelay = `${i * 0.12}s`;
+  });
+</script>
+
+</body>
 </html>
